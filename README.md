@@ -35,8 +35,10 @@ The current goal is to keep adding useful services while gradually building stro
 | 9 | [Self-Hosted Media Automation Stack](projects/09-media-automation-stack/README.md) | ✅ Working / End-to-end tested | Docker Compose, VPN isolation, service APIs, shared storage, path mapping, remote administration |
 | 10 | [Raspberry Pi 5 Jellyfin Streaming Client](projects/10-rpi5-jellyfin-streaming-client/README.md) | ✅ Working / Travel Tested | Privacy-focused client design, LibreELEC, Kodi, Jellyfin sync, travel networking, K06 keyboard/IR remote |
 | 11 | [Centralized Homelab Dashboard with Glance](projects/11-glance-dashboard/README.md) | ✅ Running / Remotely Accessible | Glance, Docker Compose, service monitoring, custom HTML/CSS, JSON telemetry, Tailscale Serve |
-| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |\n| 13 | [Immich Photo and Video Management VM](projects/13-immich-photo-video-vm/README.md) | ✅ Deployed / Storage Verified | Proxmox VM, Debian 13, VirtioFS, Docker Compose, PostgreSQL, private HTTPS |
+| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |
+| 13 | [Immich Photo and Video Management VM](projects/13-immich-photo-video-vm/README.md) | ✅ Deployed / Storage Verified | Proxmox VM, Debian 13, VirtioFS, Docker Compose, PostgreSQL, private HTTPS |
 | 14 | [Self-Hosted Music Streaming with Navidrome](projects/14-navidrome-music-streaming/README.md) | ✅ Running / Playback Tested | Debian LXC, read-only music bind mount, systemd, Tailscale Serve, mobile client troubleshooting |
+| 15 | [Music Acquisition and Automation with Lidarr, Soularr and slskd](projects/15-lidarr-soularr-slskd/README.md) | ✅ End-to-end Tested / Ongoing Troubleshooting | Docker Compose, VPN network isolation, Soulseek, API integration, file imports, storage paths |
 
 ---
 
@@ -50,7 +52,8 @@ The current goal is to keep adding useful services while gradually building stro
 | CPU | Intel Core i5-8500 |
 | Memory | 32 GB RAM |
 | Primary storage | 1 TB NVMe SSD |
-| Media storage | 8 TB WD Red SATA HDD |\n| Personal / backup storage | 4 TB Toshiba SATA HDD |
+| Media storage | 8 TB WD Red SATA HDD |
+| Personal / backup storage | 4 TB Toshiba SATA HDD |
 | Hypervisor | Proxmox VE |
 
 ### Other devices I use while learning
@@ -88,6 +91,7 @@ The current goal is to keep adding useful services while gradually building stro
                                        ├── Navidrome
                                        ├── Immich (VM)
                                        └── Media Automation
+                                           ├── Lidarr / Soularr / slskd
                                            ├── Seerr
                                            ├── Radarr / Sonarr
                                            ├── Prowlarr / Bazarr+
@@ -310,6 +314,20 @@ I installed Navidrome in its own Debian LXC, configured a read-only music bind m
 
 ---
 
+## Project #15: Music Acquisition and Automation with Lidarr, Soularr and slskd
+
+To complement Navidrome, I expanded my existing media-stack LXC with a music acquisition and library-management workflow. Lidarr manages wanted and missing music, Soularr coordinates searches and transfers, and slskd provides a Soulseek client isolated behind its own Gluetun/Proton VPN connection.
+
+I verified the complete sequence—from identifying missing music through download and import to playback in Jellyfin—and later investigated slskd connection and transfer timeout issues rather than assuming a healthy container meant the peer connection was functioning.
+
+**Things I touched:**
+
+`Lidarr` · `Soularr` · `slskd` · `Soulseek` · `Docker Compose` · `Gluetun` · `Proton VPN` · `API integration` · `Linux storage paths` · `Troubleshooting`
+
+➡️ **[Read Project #15](projects/15-lidarr-soularr-slskd/README.md)**
+
+---
+
 ## 🧠 What I Am Trying to Get Better At
 
 A big reason I started documenting this is so I can look back and see the difference between what I understood at the beginning and what I understand later.
@@ -331,7 +349,7 @@ Right now I am deliberately working on:
 
 The lab is still young, so there is a lot left to build.
 
-The homelab now has separate 8 TB media storage and 4 TB personal/backup storage, with a tested migration and successful reboot recovery. A dedicated Immich VM provides private photo and video management using VirtioFS shared storage, and Navidrome serves the music collection. The ripping process is working as a manual, verified workflow. The physical monitoring dashboard is working as a standalone device, the password-manager project has automated local backups plus a verified restore procedure, the media automation stack is working end-to-end, the Raspberry Pi 5 now serves as a dedicated LibreELEC/Kodi Jellyfin client, and Glance provides a centralized web dashboard for host health, service monitoring, and LAN/Tailscale launch links.
+The homelab now has separate 8 TB media storage and 4 TB personal/backup storage, with a tested migration and successful reboot recovery. A dedicated Immich VM provides private photo and video management using VirtioFS shared storage, and Navidrome serves the music collection. Lidarr, Soularr and slskd provide a tested music-acquisition and importing workflow. The ripping process is working as a manual, verified workflow. The physical monitoring dashboard is working as a standalone device, the password-manager project has automated local backups plus a verified restore procedure, the media automation stack is working end-to-end, the Raspberry Pi 5 now serves as a dedicated LibreELEC/Kodi Jellyfin client, and Glance provides a centralized web dashboard for host health, service monitoring, and LAN/Tailscale launch links.
 
 Planned or developing projects include:
 
