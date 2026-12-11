@@ -35,7 +35,7 @@ The current goal is to keep adding useful services while gradually building stro
 | 9 | [Self-Hosted Media Automation Stack](projects/09-media-automation-stack/README.md) | ✅ Working / End-to-end tested | Docker Compose, VPN isolation, service APIs, shared storage, path mapping, remote administration |
 | 10 | [Raspberry Pi 5 Jellyfin Streaming Client](projects/10-rpi5-jellyfin-streaming-client/README.md) | ✅ Working / Travel Tested | Privacy-focused client design, LibreELEC, Kodi, Jellyfin sync, travel networking, K06 keyboard/IR remote |
 | 11 | [Centralized Homelab Dashboard with Glance](projects/11-glance-dashboard/README.md) | ✅ Running / Remotely Accessible | Glance, Docker Compose, service monitoring, custom HTML/CSS, JSON telemetry, Tailscale Serve |
-| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |\n| 13 | Immich / photo backup | 🔜 Planned | Self-hosted photo storage, backups, data protection |
+| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |\n| 13 | [Self-Hosted Music Streaming with Navidrome](projects/13-navidrome-music-streaming/README.md) | ✅ Running / Playback Tested | Debian LXC, read-only music bind mount, systemd, Tailscale Serve, mobile client troubleshooting |
 
 ---
 
@@ -84,6 +84,7 @@ The current goal is to keep adding useful services while gradually building stro
                                        ├── Jellyfin                    ├── Ripping
                                        ├── DVD Ripper                  └── Shared data
                                        ├── Bitwarden Lite
+                                       ├── Navidrome
                                        └── Media Automation
                                            ├── Seerr
                                            ├── Radarr / Sonarr
@@ -276,6 +277,20 @@ I added a dedicated WD Red media drive and migrated approximately 450 GB from th
 **Things I touched:** `SMART` · `GPT` · `ext4` · `rsync` · `tmux` · `LXC` · `systemd` · `Docker` · `Tailscale SSH` · `Rollback planning`
 
 ➡️ **[Read Project #12](projects/12-media-storage-migration/README.md)**
+
+---
+
+## Project #13: Self-Hosted Music Streaming with Navidrome
+
+I expanded my homelab's media services with a dedicated music-streaming platform, reusing the existing library on the 8 TB media drive without duplicating the files.
+
+I installed Navidrome in its own Debian LXC, configured a read-only music bind mount, enabled private access through Tailscale Serve, and tested playback from a Subsonic-compatible music client. A client-side HTTP/HTTPS mismatch provided a practical troubleshooting lesson about where TLS is terminated.
+
+**Things I touched:**
+
+`Navidrome` · `Debian 13` · `Proxmox LXC` · `Read-only bind mounts` · `systemd` · `Tailscale Serve` · `Subsonic clients` · `HTTP/HTTPS troubleshooting`
+
+➡️ **[Read Project #13](projects/13-navidrome-music-streaming/README.md)**
 
 ---
 
