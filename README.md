@@ -35,7 +35,8 @@ The current goal is to keep adding useful services while gradually building stro
 | 9 | [Self-Hosted Media Automation Stack](projects/09-media-automation-stack/README.md) | ✅ Working / End-to-end tested | Docker Compose, VPN isolation, service APIs, shared storage, path mapping, remote administration |
 | 10 | [Raspberry Pi 5 Jellyfin Streaming Client](projects/10-rpi5-jellyfin-streaming-client/README.md) | ✅ Working / Travel Tested | Privacy-focused client design, LibreELEC, Kodi, Jellyfin sync, travel networking, K06 keyboard/IR remote |
 | 11 | [Centralized Homelab Dashboard with Glance](projects/11-glance-dashboard/README.md) | ✅ Running / Remotely Accessible | Glance, Docker Compose, service monitoring, custom HTML/CSS, JSON telemetry, Tailscale Serve |
-| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |\n| 13 | [Self-Hosted Music Streaming with Navidrome](projects/13-navidrome-music-streaming/README.md) | ✅ Running / Playback Tested | Debian LXC, read-only music bind mount, systemd, Tailscale Serve, mobile client troubleshooting |
+| 12 | [Dedicated 8 TB Media Storage Migration](projects/12-media-storage-migration/README.md) | ✅ Completed / Reboot Verified | SMART, GPT/ext4, rsync, LXC bind mounts, VPN port-sync, recovery testing |\n| 13 | [Immich Photo and Video Management VM](projects/13-immich-photo-video-vm/README.md) | ✅ Deployed / Storage Verified | Proxmox VM, Debian 13, VirtioFS, Docker Compose, PostgreSQL, private HTTPS |
+| 14 | [Self-Hosted Music Streaming with Navidrome](projects/14-navidrome-music-streaming/README.md) | ✅ Running / Playback Tested | Debian LXC, read-only music bind mount, systemd, Tailscale Serve, mobile client troubleshooting |
 
 ---
 
@@ -85,6 +86,7 @@ The current goal is to keep adding useful services while gradually building stro
                                        ├── DVD Ripper                  └── Shared data
                                        ├── Bitwarden Lite
                                        ├── Navidrome
+                                       ├── Immich (VM)
                                        └── Media Automation
                                            ├── Seerr
                                            ├── Radarr / Sonarr
@@ -280,7 +282,21 @@ I added a dedicated WD Red media drive and migrated approximately 450 GB from th
 
 ---
 
-## Project #13: Self-Hosted Music Streaming with Navidrome
+## Project #13: Self-Hosted Photo and Video Management with Immich on a VM
+
+I deployed Immich in a **dedicated Proxmox virtual machine** rather than another LXC to gain experience managing a full guest operating system. The Debian 13 VM runs Immich's four-service Docker Compose stack, while VirtioFS connects its photo library to the existing 4 TB Toshiba storage drive.
+
+I verified the persistent guest mount, container health, private Tailscale Serve HTTPS access, and a real upload written to the bulk-storage drive. Backups and full restore testing remain future improvements.
+
+**Things I touched:**
+
+`Proxmox VM` · `Debian 13` · `VirtIO` · `VirtioFS` · `Docker Compose` · `PostgreSQL` · `Redis` · `Tailscale Serve` · `Storage verification`
+
+➡️ **[Read Project #13](projects/13-immich-photo-video-vm/README.md)**
+
+---
+
+## Project #14: Self-Hosted Music Streaming with Navidrome
 
 I expanded my homelab's media services with a dedicated music-streaming platform, reusing the existing library on the 8 TB media drive without duplicating the files.
 
@@ -290,7 +306,7 @@ I installed Navidrome in its own Debian LXC, configured a read-only music bind m
 
 `Navidrome` · `Debian 13` · `Proxmox LXC` · `Read-only bind mounts` · `systemd` · `Tailscale Serve` · `Subsonic clients` · `HTTP/HTTPS troubleshooting`
 
-➡️ **[Read Project #13](projects/13-navidrome-music-streaming/README.md)**
+➡️ **[Read Project #14](projects/14-navidrome-music-streaming/README.md)**
 
 ---
 
@@ -315,11 +331,11 @@ Right now I am deliberately working on:
 
 The lab is still young, so there is a lot left to build.
 
-The homelab now has separate 8 TB media storage and 4 TB personal/backup storage, with a tested migration and successful reboot recovery. The ripping process is working as a manual, verified workflow. The physical monitoring dashboard is working as a standalone device, the password-manager project has automated local backups plus a verified restore procedure, the media automation stack is working end-to-end, the Raspberry Pi 5 now serves as a dedicated LibreELEC/Kodi Jellyfin client, and Glance provides a centralized web dashboard for host health, service monitoring, and LAN/Tailscale launch links.
+The homelab now has separate 8 TB media storage and 4 TB personal/backup storage, with a tested migration and successful reboot recovery. A dedicated Immich VM provides private photo and video management using VirtioFS shared storage, and Navidrome serves the music collection. The ripping process is working as a manual, verified workflow. The physical monitoring dashboard is working as a standalone device, the password-manager project has automated local backups plus a verified restore procedure, the media automation stack is working end-to-end, the Raspberry Pi 5 now serves as a dedicated LibreELEC/Kodi Jellyfin client, and Glance provides a centralized web dashboard for host health, service monitoring, and LAN/Tailscale launch links.
 
 Planned or developing projects include:
 
-- Immich photo backup
+- Immich automated backups and restore testing
 - Native Tailscale validation on the Raspberry Pi 5 streaming client
 - Encrypted off-site backup for critical service data
 - DVD-ingestion automation and validation
